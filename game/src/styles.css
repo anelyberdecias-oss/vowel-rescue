@@ -1,0 +1,152 @@
+/* Vowel Rescue — a lantern-lit library at night: deep teal shelves, warm
+   amber tiles, and big serif letters a judge can read at a glance. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(1200px 700px at 50% -10%, #1d4356 0%, #0e2733 55%, #081a24 100%);
+  color: #f7ecd2;
+  font-family: Georgia, "Times New Roman", serif;
+  display: flex;
+  justify-content: center;
+  padding: 28px 16px 40px;
+}
+
+#app { width: 100%; max-width: 920px; }
+
+.card {
+  background: linear-gradient(180deg, #123140 0%, #0d2836 100%);
+  border: 2px solid #2e5a72;
+  border-radius: 18px;
+  padding: 28px 36px 32px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+.title-row { display: flex; gap: 22px; align-items: center; }
+
+h1 {
+  margin: 0;
+  font-size: 58px;
+  line-height: 0.98;
+  letter-spacing: 2px;
+  color: #ffcf6e;
+  text-shadow: 0 3px 0 #8a5a13;
+}
+
+h1.over-title { font-size: 46px; }
+
+.tagline { font-size: 19px; line-height: 1.45; margin: 10px 0 0; }
+.tagline strong { color: #ffcf6e; }
+.final-score { font-size: 30px; }
+
+.howto {
+  margin-top: 22px;
+  background: rgba(255, 207, 110, 0.08);
+  border: 1px solid #2e5a72;
+  border-radius: 12px;
+  padding: 14px 22px 16px;
+}
+.howto h2 { margin: 4px 0 8px; color: #ffcf6e; font-size: 24px; }
+.howto ol { margin: 0; padding-left: 22px; font-size: 17.5px; line-height: 1.55; }
+.howto .scoring { font-size: 16px; color: #cfe3d8; margin: 10px 0 0; }
+.howto .controls-line { font-size: 16px; margin: 8px 0 0; }
+.green-word { color: #7be495; font-weight: 700; }
+
+.demo-row { display: flex; align-items: center; gap: 7px; margin: 20px 0 6px; flex-wrap: wrap; }
+.demo-label, .demo-answer { font-size: 17px; }
+.demo-answer { margin-left: 8px; color: #cfe3d8; }
+
+.big-button {
+  margin-top: 18px;
+  background: #ffbf3f;
+  color: #23180a;
+  border: none;
+  border-radius: 999px;
+  font: 700 22px Georgia, serif;
+  padding: 14px 34px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #8a5a13;
+}
+.big-button:hover { background: #ffd06e; }
+
+.hud {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  font-size: 19px;
+  flex-wrap: wrap;
+}
+.hud b { color: #ffcf6e; font-size: 22px; }
+.hud-thief { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; }
+.bag { color: #ff9d5c; letter-spacing: 3px; }
+
+.timer-track {
+  height: 14px;
+  background: #081a24;
+  border-radius: 999px;
+  margin-top: 16px;
+  overflow: hidden;
+  border: 1px solid #2e5a72;
+}
+.timer-fill { height: 100%; background: linear-gradient(90deg, #ffb03a, #ffcf6e); border-radius: 999px; }
+.timer-text { margin: 6px 0 0; font-size: 15.5px; color: #cfe3d8; }
+
+.clue-card {
+  margin-top: 16px;
+  background: rgba(255, 207, 110, 0.08);
+  border-left: 5px solid #ffbf3f;
+  border-radius: 8px;
+  padding: 12px 18px;
+}
+.shelf { margin: 0; font-size: 14.5px; letter-spacing: 1.5px; text-transform: uppercase; color: #9fc3d4; }
+.clue { margin: 6px 0 2px; font-size: 25px; font-style: italic; line-height: 1.35; }
+
+.tiles { display: flex; gap: 9px; margin-top: 24px; flex-wrap: wrap; }
+.tile {
+  width: 64px; height: 76px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; font-weight: 700;
+  border-radius: 10px;
+  background: #f7ecd2; color: #23180a;
+  border-bottom: 5px solid #b8a77e;
+}
+.tile.small { width: 40px; height: 48px; font-size: 25px; border-bottom-width: 3px; }
+.tile.given { background: #d9dee2; color: #40505c; border-bottom-color: #8d979e; }
+.tile.typed { background: #ffe9ad; }
+.tile.locked { background: #3fae62; color: #ffffff; border-bottom-color: #256b3c; }
+.tile.hidden { background: transparent; border: 3px dashed #c98f3d; color: #ff9d5c; border-bottom: 3px dashed #c98f3d; }
+.tile.hidden.stolen { border-color: #e05c4a; color: #e05c4a; }
+
+.shake { animation: shake 0.3s ease-in-out; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+
+.legend { margin: 14px 0 0; font-size: 15.5px; color: #9fc3d4; }
+.message { min-height: 26px; font-size: 19px; color: #ffcf6e; margin: 10px 0 0; }
+
+.buttons { display: flex; gap: 14px; margin-top: 12px; }
+.buttons button {
+  background: #1d4356;
+  color: #f7ecd2;
+  border: 2px solid #2e5a72;
+  border-radius: 999px;
+  font: 700 17px Georgia, serif;
+  padding: 10px 22px;
+  cursor: pointer;
+}
+.buttons button:hover { border-color: #ffbf3f; color: #ffcf6e; }
+
+.over-stats { font-size: 19px; margin: 16px 0 4px; }
+.over-stats b { color: #ffcf6e; }
+.results { list-style: none; margin: 14px 0 4px; padding: 0; font-size: 18px; }
+.results li {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 7px 4px; border-bottom: 1px solid #2e5a72;
+}
+.result-word { letter-spacing: 2px; font-weight: 700; min-width: 190px; }
+.results b { color: #7be495; min-width: 60px; text-align: right; }
